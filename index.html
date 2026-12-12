@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BRIDY — Clarity before commitment. Transform vague client project requests into structured, actionable project briefs.">
+  <title>BRIDY — Clarity before commitment</title>
+  <link rel="icon" type="image/png" href="assets/bridy-logo.png">
+
+  <!-- Editorial & Modern Typography: Plus Jakarta Sans, Inter, DM Serif Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SECTION A — Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="BRIDY home">
+        <span class="brand-mark">
+          <img src="assets/bridy-logo.png" alt="" class="brand-logo-img" width="38" height="38">
+        </span>
+        <span class="brand-name">BRIDY</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#workspace" class="nav-cta">Start analyzing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION B — Hero (Asymmetric Two-Column Editorial Layout) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">CLARITY BEFORE COMMITMENT</p>
+          <h1 class="hero-title">
+            Great projects start with <span class="hero-title-accent">clear conversations.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Turn scattered client requests into structured project briefs. Know what's confirmed, what's uncertain and what needs to be asked.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#workspace" id="hero-primary-cta" class="btn btn-primary">
+              <span>Create a project brief</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-text">See how it works</a>
+          </div>
+        </div>
+
+        <!-- Editorial Product Illustration (HTML/CSS Composition) -->
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="editorial-stage">
+            <!-- Sample Client Message Layer -->
+            <div class="doc-sheet doc-source">
+              <div class="doc-sheet-bar">
+                <span class="doc-kicker">CLIENT MESSAGE</span>
+                <span class="doc-meta-tag">Raw input</span>
+              </div>
+              <p class="doc-quote">
+                “We need a <mark class="quote-mark quote-confirmed">new storefront for our apparel line</mark>—something <mark class="quote-mark quote-unclear">clean and modern</mark>, ready <mark class="quote-mark quote-unclear">soon</mark>.”
+              </p>
+              <div class="doc-annotations">
+                <span class="tag-pill tag-confirmed">CONFIRMED</span>
+                <span class="tag-pill tag-unclear">NEEDS CLARIFICATION</span>
+              </div>
+            </div>
+
+            <!-- Connecting Editorial Annotation Line -->
+            <div class="editorial-connector">
+              <span class="connector-dot"></span>
+              <span class="connector-line"></span>
+              <span class="connector-label">Structured by BRIDY</span>
+            </div>
+
+            <!-- Document / Checklist Preview Layer -->
+            <div class="doc-sheet doc-brief">
+              <div class="doc-sheet-bar">
+                <span class="doc-kicker">PROJECT BRIEF</span>
+                <span class="doc-status-dot"></span>
+              </div>
+              <ul class="mini-checklist">
+                <li>
+                  <span class="mini-check mini-check-done"></span>
+                  <span>Apparel e-commerce storefront</span>
+                </li>
+                <li>
+                  <span class="mini-check"></span>
+                  <span>Define “clean &amp; modern” references</span>
+                </li>
+                <li>
+                  <span class="mini-check"></span>
+                  <span>Confirm launch date &amp; page count</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C — Input Workspace -->
+    <section id="workspace" class="workspace-section" aria-labelledby="workspace-heading">
+      <div class="container container-editorial">
+        <div class="workspace-shell">
+          <div class="workspace-header">
+            <div class="workspace-heading-group">
+              <span class="eyebrow">REQUEST WORKSPACE</span>
+              <h2 id="workspace-heading" class="section-heading">Let's understand the request.</h2>
+              <p class="section-description">Paste the message exactly as your client sent it.</p>
+            </div>
+            <span class="workspace-note">No assumptions made</span>
+          </div>
+
+          <div class="textarea-frame">
+            <label for="client-request-input" class="visually-hidden">Client project request</label>
+            <textarea
+              id="client-request-input"
+              class="request-textarea"
+              rows="7"
+              placeholder="I need a modern website for my clothing business. Make it look premium and mobile-friendly. I need it quickly..."
+              aria-describedby="char-counter input-error"
+            ></textarea>
+          </div>
+
+          <p id="input-error" class="form-error" role="alert" hidden>
+            Please paste a client message before running an analysis.
+          </p>
+
+          <div class="workspace-footer">
+            <div class="workspace-meta">
+              <span id="char-counter" class="char-counter" aria-live="polite">0 characters</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <button type="button" id="clear-btn" class="text-action-btn">Clear input</button>
+            </div>
+
+            <button type="button" id="analyze-btn" class="btn btn-primary btn-analyze">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Analyze request</span>
+              <span class="btn-arrow-accent" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Workspace (Initially hidden until Analyze request is clicked) -->
+    <div id="results-workspace" class="results-workspace" hidden>
+      <!-- Analysis Summary Banner -->
+      <div class="container container-editorial">
+        <div id="analysis-summary-banner" class="engine-banner" role="status" aria-live="polite">
+          <div class="engine-banner-indicator" aria-hidden="true"></div>
+          <div class="engine-banner-content">
+            <span id="summary-banner-title" class="engine-banner-title">Analysis complete</span>
+            <p id="summary-banner-text" class="engine-banner-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D — Analysis Results -->
+      <section id="analysis-results" class="results-band reveal-section" aria-labelledby="results-heading">
+        <div class="container container-editorial">
+          <div class="band-header">
+            <span class="eyebrow">REQUIREMENT AUDIT</span>
+            <h2 id="results-heading" class="section-heading">Separated by certainty.</h2>
+            <p class="section-description">
+              Every detail is anchored to exact client wording so assumptions never slip into scope.
+            </p>
+          </div>
+
+          <div class="audit-stack">
+            <!-- Category 1: CONFIRMED -->
+            <article class="audit-row audit-confirmed" aria-labelledby="confirmed-heading">
+              <div class="audit-row-aside">
+                <span class="status-badge badge-confirmed">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  CONFIRMED
+                </span>
+                <h3 id="confirmed-heading" class="audit-title">Explicitly stated</h3>
+                <p class="audit-rule">Backed directly by unambiguous wording in the message.</p>
+              </div>
+              <div id="confirmed-list" class="audit-row-main">
+                <div class="audit-placeholder-entry">
+                  <div class="entry-meta">
+                    <span class="entry-tag">Classification: Confirmed</span>
+                    <span class="entry-reason-pill">Rule: Direct statement</span>
+                  </div>
+                  <blockquote class="entry-quote">Original source quotation will appear here once connected.</blockquote>
+                  <p class="entry-explanation">
+                    Concise explanation of what is verified and why it belongs in Confirmed will render here in Phase 2.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Category 2: UNCLEAR -->
+            <article class="audit-row audit-unclear" aria-labelledby="unclear-heading">
+              <div class="audit-row-aside">
+                <span class="status-badge badge-unclear">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  UNCLEAR
+                </span>
+                <h3 id="unclear-heading" class="audit-title">Needs clarification</h3>
+                <p class="audit-rule">Subjective, open-ended, or ambiguous phrasing.</p>
+              </div>
+              <div id="unclear-list" class="audit-row-main">
+                <div class="audit-placeholder-entry">
+                  <div class="entry-meta">
+                    <span class="entry-tag">Classification: Unclear</span>
+                    <span class="entry-reason-pill entry-reason-unclear">Rule: Ambiguous wording</span>
+                  </div>
+                  <blockquote class="entry-quote">Original source quotation containing vague phrasing will appear here.</blockquote>
+                  <p class="entry-explanation">
+                    Concise explanation of why the phrase requires client clarification will render here in Phase 2.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Category 3: MISSING -->
+            <article class="audit-row audit-missing" aria-labelledby="missing-heading">
+              <div class="audit-row-aside">
+                <span class="status-badge badge-missing">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  MISSING
+                </span>
+                <h3 id="missing-heading" class="audit-title">Not provided</h3>
+                <p class="audit-rule">Critical project constraints absent from the request.</p>
+              </div>
+              <div id="missing-list" class="audit-row-main"></div>
+            </article>
+
+            <!-- Category 4: POTENTIAL CONFLICTS (Shown only when contradictions are detected) -->
+            <article id="conflicts-row" class="audit-row audit-conflict" aria-labelledby="conflicts-heading" hidden>
+              <div class="audit-row-aside">
+                <span class="status-badge badge-conflict">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  CONFLICT
+                </span>
+                <h3 id="conflicts-heading" class="audit-title">Potential contradictions</h3>
+                <p class="audit-rule">Conflicting statements that must be clarified with the client.</p>
+              </div>
+              <div id="conflicts-list" class="audit-row-main"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION E & F — Deliverables and Questions -->
+      <section class="results-band reveal-section" aria-label="Deliverables and client questions">
+        <div class="container container-editorial two-col-editorial">
+          <!-- SECTION E — Deliverables -->
+          <section id="deliverables" class="editorial-panel" aria-labelledby="deliverables-heading">
+            <div class="panel-top">
+              <div>
+                <span class="eyebrow">ACTION PLAN</span>
+                <h2 id="deliverables-heading" class="panel-heading">What needs to get done?</h2>
+              </div>
+              <div class="progress-summary">
+                <span id="deliverables-progress-text" class="progress-text" aria-live="polite">0 of 3 done</span>
+              </div>
+            </div>
+
+            <div
+              id="deliverables-progressbar"
+              class="progress-bar-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-labelledby="deliverables-heading"
+            >
+              <div id="deliverables-progress-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <ul id="deliverables-list" class="deliverables-list">
+              <li class="deliverable-item">
+                <label class="check-control">
+                  <input type="checkbox" class="check-input" data-deliverable>
+                  <span class="check-box" aria-hidden="true"></span>
+                </label>
+                <input
+                  type="text"
+                  class="deliverable-input"
+                  value="Verify confirmed requirements against source quote"
+                  aria-label="Deliverable description"
+                >
+                <span class="deliverable-state" aria-live="polite">Pending</span>
+              </li>
+              <li class="deliverable-item">
+                <label class="check-control">
+                  <input type="checkbox" class="check-input" data-deliverable>
+                  <span class="check-box" aria-hidden="true"></span>
+                </label>
+                <input
+                  type="text"
+                  class="deliverable-input"
+                  value="Send clarification questions before estimating"
+                  aria-label="Deliverable description"
+                >
+                <span class="deliverable-state" aria-live="polite">Pending</span>
+              </li>
+              <li class="deliverable-item">
+                <label class="check-control">
+                  <input type="checkbox" class="check-input" data-deliverable>
+                  <span class="check-box" aria-hidden="true"></span>
+                </label>
+                <input
+                  type="text"
+                  class="deliverable-input"
+                  value="Finalize and export client-ready project brief"
+                  aria-label="Deliverable description"
+                >
+                <span class="deliverable-state" aria-live="polite">Pending</span>
+              </li>
+            </ul>
+
+            <form id="add-deliverable-form" class="add-deliverable-form">
+              <label for="new-deliverable-input" class="visually-hidden">Add a deliverable</label>
+              <input
+                type="text"
+                id="new-deliverable-input"
+                class="add-deliverable-input"
+                placeholder="Add a deliverable..."
+              >
+              <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+            </form>
+          </section>
+
+          <!-- SECTION F — Questions -->
+          <section id="questions" class="editorial-panel" aria-labelledby="questions-heading">
+            <div class="panel-top">
+              <div>
+                <span class="eyebrow">FOLLOW-UP</span>
+                <h2 id="questions-heading" class="panel-heading">Before you begin, ask this.</h2>
+              </div>
+            </div>
+
+            <ol id="questions-list" class="questions-list">
+              <li class="question-placeholder">
+                Targeted clarification questions will appear here once the BRIDY analysis engine is connected in Phase 2.
+              </li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <!-- SECTION G — Final Brief (Document-Style Editor) -->
+      <section id="final-brief" class="results-band reveal-section" aria-labelledby="brief-heading">
+        <div class="container container-editorial">
+          <div class="brief-header-row">
+            <div>
+              <span class="eyebrow">FINAL DOCUMENT</span>
+              <h2 id="brief-heading" class="section-heading">Your project, clearly defined.</h2>
+            </div>
+
+            <div class="brief-actions">
+              <button type="button" id="copy-brief-btn" class="btn btn-secondary">Copy brief</button>
+              <button type="button" id="download-brief-btn" class="btn btn-primary">
+                <span>Download as TXT</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="document-sheet">
+            <div class="document-sheet-header">
+              <div class="document-sheet-id">
+                <span class="doc-badge">BRIDY BRIEF</span>
+                <span class="doc-status-label">Editable draft</span>
+              </div>
+              <span class="doc-format-hint">Plain text export (.txt)</span>
+            </div>
+
+            <label for="brief-editor" class="visually-hidden">Editable final project brief</label>
+            <textarea
+              id="brief-editor"
+              class="document-editor"
+              rows="11"
+              placeholder="Your structured project brief will be generated here once the analysis engine is connected in Phase 2. You can also draft or refine your own brief directly in this document."
+            ></textarea>
+
+            <div class="document-sheet-footer">
+              <p id="editor-feedback" class="editor-feedback" role="status" aria-live="polite"></p>
+              <span id="brief-word-count" class="brief-word-count">0 words</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="editorial-info-section" aria-labelledby="how-heading">
+      <div class="container container-editorial">
+        <div class="info-split">
+          <div class="info-lead">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h2 id="how-heading" class="section-heading">A disciplined filter between chat and contract.</h2>
+          </div>
+
+          <ol class="process-list">
+            <li class="process-item">
+              <span class="process-index">01</span>
+              <div>
+                <h3 class="process-title">Capture raw client wording</h3>
+                <p class="process-copy">Paste emails, Slack threads, or chat messages verbatim without pre-editing.</p>
+              </div>
+            </li>
+            <li class="process-item">
+              <span class="process-index">02</span>
+              <div>
+                <h3 class="process-title">Audit certainty, not guesses</h3>
+                <p class="process-copy">Every point is separated into Confirmed, Unclear, or Missing—anchored to source quotes.</p>
+              </div>
+            </li>
+            <li class="process-item">
+              <span class="process-index">03</span>
+              <div>
+                <h3 class="process-title">Align on a written brief</h3>
+                <p class="process-copy">Ask focused follow-ups, organize deliverables, and export a clean brief before starting work.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="editorial-info-section editorial-info-last" aria-labelledby="about-heading">
+      <div class="container container-editorial">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow">ABOUT BRIDY</span>
+            <h2 id="about-heading" class="section-heading">Clarity before commitment.</h2>
+          </div>
+          <p class="about-copy">
+            Freelancers and independent studios lose hours to misaligned expectations hidden inside casual client messages. BRIDY gives you an editorial workspace built to surface ambiguity early, protect scope, and begin every engagement on shared terms.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-group">
+        <span class="footer-brand">BRIDY</span>
+        <span class="footer-tagline">Clarity before commitment.</span>
+      </div>
+      <span class="footer-note">Frontend foundation &middot; Analysis engine pending Phase 2</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
